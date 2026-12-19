@@ -147,3 +147,9 @@ PRODUCT.md     Product scope and safety boundaries
 ```
 
 The launcher icon source image is stored at `android/app/icon-source.png` and rendered into Android density-specific and adaptive launcher resources.
+
+## License
+
+#MIT License
+
+Copyright (c) 2026 testingElectroBAI
