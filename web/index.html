@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17324d">
+    <title>MPB Bridge · School inbox</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to school updates</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MPB Bridge home">MPB <span>Bridge</span></a>
+      <div class="heading-block">
+        <h1>School inbox</h1>
+        <p>Updates captured from the M P Birla Foundation app</p>
+      </div>
+      <div class="header-actions">
+        <p id="connection-status" class="connection-status" role="status" aria-live="polite">Checking this PC…</p>
+        <button id="lock-button" class="quiet-button" type="button" hidden>Lock dashboard</button>
+      </div>
+    </header>
+
+    <main id="main" class="page-shell">
+      <section id="pair-view" class="pair-view" aria-labelledby="pair-title" hidden>
+        <h2 id="pair-title">Connect this dashboard</h2>
+        <p class="intro-copy">Pair this browser with a one-time code created on this PC. The code expires after ten minutes and only grants dashboard access.</p>
+        <ol class="pair-steps">
+          <li>In PowerShell, open the MPB Bridge project folder.</li>
+          <li>Run <code>.\.venv\Scripts\python.exe -m backend.app pair-code --role dashboard</code>.</li>
+          <li>Enter the one-time code below.</li>
+        </ol>
+        <form id="pair-form" class="pair-form">
+          <label for="pair-code">Dashboard pairing code</label>
+          <div class="pair-entry">
+            <input id="pair-code" name="pair-code" type="password" autocomplete="one-time-code" minlength="16" maxlength="128" required>
+            <button id="pair-button" class="primary-button" type="submit">Connect dashboard</button>
+          </div>
+          <p id="pair-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="inbox-view" aria-label="Captured school updates" hidden>
+        <div class="toolbar">
+          <label class="search-field" for="search-input">
+            <span>Search updates</span>
+            <input id="search-input" type="search" placeholder="Title or original notification text" autocomplete="off">
+          </label>
+          <label class="filter-field" for="type-filter">
+            <span>Record type</span>
+            <select id="type-filter">
+              <option value="">All updates</option>
+              <option value="assignment">Assignments</option>
+              <option value="notice">Notices</option>
+              <option value="circular">Circulars</option>
+              <option value="homework">Homework</option>
+              <option value="other">Other / unclassified</option>
+            </select>
+          </label>
+          <label class="filter-field" for="method-filter">
+            <span>Captured via</span>
+            <select id="method-filter">
+              <option value="">Every source</option>
+              <option value="notification">School notification</option>
+              <option value="share">Shared by you</option>
+              <option value="document">Imported document</option>
+              <option value="manual">Manual record</option>
+            </select>
+          </label>
+          <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+        </div>
+
+        <div class="list-heading">
+          <p id="result-summary" aria-live="polite">Loading captured updates…</p>
+          <p id="last-updated" class="last-updated"></p>
+        </div>
+        <div id="record-list" class="record-list" aria-live="polite" aria-busy="false"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <h2>No captured updates yet</h2>
+          <p>New school notifications appear here after Bridge captures them on your phone. You can also share a school update or import a document in MPB Bridge on Android.</p>
+        </div>
+        <div id="error-state" class="error-state" role="alert" hidden>
+          <p id="error-copy">The PC service could not load updates.</p>
+          <button id="retry-button" class="secondary-button" type="button">Try again</button>
+        </div>
+        <button id="load-more" class="load-more" type="button" hidden>Load older updates</button>
+      </section>
+
+      <section id="detail-view" class="detail-view" aria-labelledby="detail-title" hidden>
+        <button id="back-button" class="back-button" type="button">Back to all updates</button>
+        <div id="detail-content"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Your captures stay on your own devices.</span>
+      <span>Bridge captures what the original app exposes; it does not fill in missing fields.</span>
+    </footer>
+  </body>
+</html>

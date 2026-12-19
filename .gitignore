@@ -1,0 +1,62 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+android/keystore.properties
+
+# Local app data, school records, uploads, and generated server state
+/storage/
+**/captures/
+**/exports/
+**/downloads/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-journal
+secrets/
+private/
+
+# Python environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Android / Gradle / IDE output
+.gradle/
+android/.gradle-home/
+.kotlin/
+android/local.properties
+key.properties
+keystore.properties
+android/**/build/
+.idea/
+*.iml
+
+# Generated packages and local tooling state
+*.apk
+*.aab
+node_modules/
+/.impeccable/
+
+# Logs, crash dumps, and OS files
+*.log
+*.dmp
+*.hprof
+Thumbs.db
+.DS_Store
