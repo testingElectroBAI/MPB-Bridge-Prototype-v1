@@ -150,6 +150,6 @@ The launcher icon source image is stored at `android/app/icon-source.png` and re
 
 ## License
 
-#MIT License
+# MIT License
 
 Copyright (c) 2026 testingElectroBAI
